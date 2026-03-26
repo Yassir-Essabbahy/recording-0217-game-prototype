@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/NotePad/NotePadFile.uss?fileID=7433441132597879392&amp;guid=cd4a87177e625a448aad7bb1b30d543b&amp;type=3#NotePadFile" />
+    <ui:VisualElement class="notepad-window">
+        <ui:VisualElement class="title-bar">
+            <ui:VisualElement class="title-content">
+                <ui:Label text="📝" class="window-icon" />
+                <ui:Label text="Time_Log.txt" name="notepad-title" class="title-text" />
+            </ui:VisualElement>
+            <ui:VisualElement class="title-buttons">
+                <ui:Button text="_" class="title-button minimize-btn" />
+                <ui:Button text="□" class="title-button maximize-btn" />
+                <ui:Button text="✕" name="close-notepad" class="title-button close-btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="menu-bar">
+            <ui:Label text="File" class="menu-item" />
+            <ui:Label text="Edit" class="menu-item" />
+            <ui:Label text="Format" class="menu-item" />
+            <ui:Label text="View" class="menu-item" />
+            <ui:Label text="Help" class="menu-item" />
+        </ui:VisualElement>
+        <ui:VisualElement class="notepad-content">
+            <ui:TextField name="notepad-text" multiline="true" value="Oct 1 : 7:10 PM : She said work ran long. It always does now.&#10; Oct 2 : 7:25 PM : Fifteen minutes later than yesterday. A pattern.&#10; Oct 3 : 7:05 PM : Early. Too early to be natural.&#10; Oct 4 : 7:40 PM : She avoided my eyes. Maybe she’s tired. Maybe not.&#10; Oct 5 : 8:00 PM : Exactly eight. Like she planned it.&#10; Oct 6 : 8:15 PM : Dinner waited. She ate quickly, said nothing.&#10; Oct 7 : 7:50 PM : She checked her phone before saying hello.&#10; Oct 8 : 8:30 PM : She smelled like the street. Like outside.&#10; Oct 9 : 7:35 PM : She smiled. I don’t know why.&#10; Oct 10 : 8:45 PM : She said &quot;long day&quot; again. Same words.&#10; Oct 11 : 7:20 PM : She brought leftovers from work. Didn’t ask if I ate.&#10; Oct 12 : 8:10 PM : She went straight to the shower.&#10; Oct 13 : 7:55 PM : She hummed. How can someone hum after work?&#10; Oct 14 : 8:50 PM : Almost nine. She apologized. I didn’t answer.&#10; Oct 15 : 7:30 PM : She asked if I was okay. Why ask that?&#10; Oct 16 : 8:05 PM : She forgot her badge on the table. I stared at it.&#10; Oct 17 : 7:45 PM : She said tomorrow would be earlier.&#10; Oct 18 : 8:35 PM : Tomorrow wasn’t earlier.&#10; Oct 19 : 7:15 PM : She looked relieved to be home. I felt uneasy.&#10; Oct 20 : 8:00 PM : She came home like nothing was wrong.&#10; &#10; Oct 21 : 2:00 AM : She came back late. Said it was an emergency shift.&#10; I saw her read the notebook.&#10; She said I should stop writing these things.&#10; I don’t remember telling her I write." class="notepad-textfield" style="font-size: 22px;" />
+        </ui:VisualElement>
+        <ui:VisualElement class="status-bar">
+            <ui:Label text="Ln 1, Col 1" name="cursor-position" class="status-text" />
+            <ui:Label text="100%" name="zoom-level" class="status-text" />
+            <ui:Label text="Windows (CRLF)" class="status-text" />
+            <ui:Label text="UTF-8" class="status-text" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

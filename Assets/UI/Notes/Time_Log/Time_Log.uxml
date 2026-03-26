@@ -1,0 +1,92 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="NotePadFile.uss" />
+
+    <ui:VisualElement class="notepad-window">
+        <!-- Title Bar -->
+        <ui:VisualElement class="title-bar">
+            <ui:VisualElement class="title-content">
+                <ui:Label text="📝" class="window-icon" />
+                <ui:Label text="Time_Log.txt" class="title-text" name="notepad-title" />
+            </ui:VisualElement>
+            <ui:VisualElement class="title-buttons">
+                <ui:Button text="_" class="title-button minimize-btn" />
+                <ui:Button text="□" class="title-button maximize-btn" />
+                <ui:Button text="✕" class="title-button close-btn" name="close-notepad" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Menu Bar -->
+        <ui:VisualElement class="menu-bar">
+            <ui:Label text="File" class="menu-item" />
+            <ui:Label text="Edit" class="menu-item" />
+            <ui:Label text="Format" class="menu-item" />
+            <ui:Label text="View" class="menu-item" />
+            <ui:Label text="Help" class="menu-item" />
+        </ui:VisualElement>
+
+        <!-- Scrollable Notebook -->
+        <ui:VisualElement class="notepad-content">
+            <ui:ScrollView class="notepad-scrollview">
+                <ui:VisualElement class="notepad-log">
+                    <!-- Entries -->
+                    <ui:Label class="notepad-header" text="Oct 1 : 7:10 PM : She said work ran long. It always does now." />
+                    <ui:Label class="notepad-line" text="Nothing else notable." />
+
+                    <ui:Label class="notepad-header" text="Oct 2 : 7:25 PM : Fifteen minutes later than yesterday. A pattern." />
+                    <ui:Label class="notepad-line" text="Nothing else notable." />
+
+                    <ui:Label class="notepad-header" text="Oct 3 : 7:05 PM : Early. Too early to be natural." />
+                    <ui:Label class="notepad-line" text="Nothing else notable." />
+
+                    <ui:Label class="notepad-header" text="Oct 4 : 7:40 PM : She avoided my eyes. Maybe she’s tired. Maybe not." />
+
+                    <ui:Label class="notepad-header" text="Oct 5 : 8:00 PM : Exactly eight. Like she planned it." />
+
+                    <ui:Label class="notepad-header" text="Oct 6 : 8:15 PM : Dinner waited. She ate quickly, said nothing." />
+
+                    <ui:Label class="notepad-header" text="Oct 7 : 7:50 PM : She checked her phone before saying hello." />
+
+                    <ui:Label class="notepad-header" text="Oct 8 : 8:30 PM : She smelled like the street. Like outside." />
+
+                    <ui:Label class="notepad-header" text="Oct 9 : 7:35 PM : She smiled. I don’t know why." />
+
+                    <ui:Label class="notepad-header" text="Oct 10 : 8:45 PM : She said 'long day' again. Same words." />
+
+                    <ui:Label class="notepad-header" text="Oct 11 : 7:20 PM : She brought leftovers from work. Didn’t ask if I ate." />
+
+                    <ui:Label class="notepad-header" text="Oct 12 : 8:10 PM : She went straight to the shower." />
+
+                    <ui:Label class="notepad-header" text="Oct 13 : 7:55 PM : She hummed. How can someone hum after work?" />
+
+                    <ui:Label class="notepad-header" text="Oct 14 : 8:50 PM : Almost nine. She apologized. I didn’t answer." />
+
+                    <ui:Label class="notepad-header" text="Oct 15 : 7:30 PM : She asked if I was okay. Why ask that?" />
+
+                    <ui:Label class="notepad-header" text="Oct 16 : 8:05 PM : She forgot her badge on the table. I stared at it." />
+
+                    <ui:Label class="notepad-header" text="Oct 17 : 7:45 PM : She said tomorrow would be earlier." />
+
+                    <ui:Label class="notepad-header" text="Oct 18 : 8:35 PM : Tomorrow wasn’t earlier." />
+
+                    <ui:Label class="notepad-header" text="Oct 19 : 7:15 PM : She looked relieved to be home. I felt uneasy." />
+
+                    <ui:Label class="notepad-header" text="Oct 20 : 8:00 PM : She came home like nothing was wrong." />
+
+                    <!-- Oct 21 - Special -->
+                    <ui:Label class="notepad-header last-entry" text="Oct 21 : 2:00 AM : She came back late. Said it was an emergency shift." />
+                    <ui:Label class="notepad-line last-entry" text="I saw her read the notebook." />
+                    <ui:Label class="notepad-line last-entry" text="She said I should stop writing these things." />
+                    <ui:Label class="notepad-line last-entry" text="I don’t remember telling her I write." />
+                </ui:VisualElement>
+            </ui:ScrollView>
+        </ui:VisualElement>
+
+        <!-- Status Bar -->
+        <ui:VisualElement class="status-bar">
+            <ui:Label text="Ln 1, Col 1" class="status-text" name="cursor-position" />
+            <ui:Label text="100%" class="status-text" name="zoom-level" />
+            <ui:Label text="Windows (CRLF)" class="status-text" />
+            <ui:Label text="UTF-8" class="status-text" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="BootScreen.uss" />
+    
+    <ui:VisualElement class="boot-root">
+        <!-- Logo Section -->
+        <ui:VisualElement class="logo-container">
+            <ui:Label text="OBSERVER" class="logo-text" />
+            <ui:Label text="OS" class="logo-subtext" />
+        </ui:VisualElement>
+        
+        <!-- Loading Indicator -->
+        <ui:VisualElement class="loading-container">
+            <ui:Label text="█ █ █" class="loading-dots" name="LoadingDots" />
+        </ui:VisualElement>
+        
+        <!-- Status Text -->
+        <ui:Label text="Starting TRUTH..." class="status-text" name="StatusText" />
+        
+        <!-- Bottom Info -->
+        <ui:VisualElement class="bottom-info">
+            <ui:Label text="Copyright © #@!?#@? Corporation" class="copyright-text" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

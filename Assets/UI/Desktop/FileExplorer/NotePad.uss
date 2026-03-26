@@ -1,0 +1,312 @@
+/* Main Window */
+.window {
+    position: absolute;
+    width: 600px;
+    height: 400px;
+    left: 100px;
+    top: 80px;
+    background-color: rgb(192, 192, 192);
+    border-width: 2px;
+    border-color: rgb(223, 223, 223) rgb(128, 128, 128) rgb(128, 128, 128) rgb(223, 223, 223);
+    flex-direction: column;
+}
+
+/* Title Bar */
+.title-bar {
+    background-color: rgb(0, 0, 128);
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 4px;
+    min-height: 22px;
+    max-height: 22px;
+}
+
+.title-content {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 0;
+}
+
+.window-icon {
+    font-size: 14px;
+    color: white;
+    margin-right: 4px;
+    -unity-text-align: middle-center;
+    width: 16px;
+}
+
+.title-text {
+    color: white;
+    font-size: 11px;
+    -unity-font-style: bold;
+}
+
+.title-buttons {
+    flex-direction: row;
+    flex-grow: 0;
+    align-items: center;
+}
+
+.title-button {
+    width: 16px;
+    height: 14px;
+    min-width: 16px;
+    min-height: 14px;
+    background-color: rgb(192, 192, 192);
+    border-width: 1px;
+    border-color: rgb(255, 255, 255) rgb(0, 0, 0) rgb(0, 0, 0) rgb(255, 255, 255);
+    margin: 0 1px;
+    padding: 0;
+    font-size: 8px;
+    color: black;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.title-button:active {
+    border-color: rgb(0, 0, 0) rgb(255, 255, 255) rgb(255, 255, 255) rgb(0, 0, 0);
+}
+
+/* Menu Bar */
+.menu-bar {
+    background-color: rgb(192, 192, 192);
+    flex-direction: row;
+    padding: 2px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(128, 128, 128);
+    min-height: 20px;
+    max-height: 20px;
+}
+
+.menu-item {
+    font-size: 11px;
+    padding: 3px 8px;
+    color: black;
+}
+
+.menu-item:hover {
+    background-color: rgb(0, 0, 128);
+    color: white;
+}
+
+/* Toolbar */
+.toolbar {
+    background-color: rgb(192, 192, 192);
+    flex-direction: row;
+    padding: 4px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(128, 128, 128);
+    min-height: 28px;
+    max-height: 28px;
+    align-items: center;
+}
+
+.tool-button {
+    background-color: rgb(192, 192, 192);
+    border-width: 1px;
+    border-color: rgb(255, 255, 255) rgb(0, 0, 0) rgb(0, 0, 0) rgb(255, 255, 255);
+    padding: 4px 8px;
+    margin: 0 2px;
+    font-size: 11px;
+    color: black;
+    min-height: 20px;
+}
+
+.tool-button:active {
+    border-color: rgb(0, 0, 0) rgb(255, 255, 255) rgb(255, 255, 255) rgb(0, 0, 0);
+}
+
+.toolbar-separator {
+    width: 2px;
+    min-width: 2px;
+    background-color: rgb(128, 128, 128);
+    margin: 0 4px;
+    height: 18px;
+}
+
+/* Address Bar */
+.address-bar {
+    background-color: rgb(192, 192, 192);
+    flex-direction: row;
+    align-items: center;
+    padding: 4px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(128, 128, 128);
+    min-height: 28px;
+    max-height: 28px;
+}
+
+.address-label {
+    font-size: 11px;
+    color: black;
+    margin-right: 4px;
+    flex-grow: 0;
+}
+
+.address-input {
+    flex-grow: 1;
+    background-color: white;
+    border-width: 1px;
+    border-color: rgb(128, 128, 128) rgb(223, 223, 223) rgb(223, 223, 223) rgb(128, 128, 128);
+    padding: 3px 4px;
+    font-size: 11px;
+    color: black;
+    min-height: 20px;
+}
+
+.address-input > .unity-base-text-field__input {
+    background-color: white;
+    color: black;
+    padding: 0;
+    border-width: 0;
+}
+
+.go-button {
+    background-color: rgb(192, 192, 192);
+    border-width: 1px;
+    border-color: rgb(255, 255, 255) rgb(0, 0, 0) rgb(0, 0, 0) rgb(255, 255, 255);
+    padding: 4px 12px;
+    margin-left: 4px;
+    font-size: 11px;
+    color: black;
+    flex-grow: 0;
+    min-height: 20px;
+}
+
+.go-button:active {
+    border-color: rgb(0, 0, 0) rgb(255, 255, 255) rgb(255, 255, 255) rgb(0, 0, 0);
+}
+
+/* Content Area */
+.content-area {
+    background-color: white;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.folder-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 8px;
+    align-content: flex-start;
+}
+
+.folder-item {
+    width: 80px;
+    height: 90px;
+    min-width: 80px;
+    min-height: 90px;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 8px;
+    flex-direction: column;
+}
+
+.folder-item:hover {
+    background-color: rgba(0, 0, 128, 0.1);
+}
+
+.folder-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    background-color: white;
+    border-width: 2px;
+    border-color: rgb(128, 128, 128);
+    margin-bottom: 4px;
+    border-top-width: 8px;
+    border-top-color: rgb(192, 192, 192);
+}
+
+.txt-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    background-color: white;
+    border-width: 2px;
+    border-color: rgb(128, 128, 128);
+    margin-bottom: 4px;
+}
+
+.folder-label {
+    font-size: 11px;
+    color: black;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    max-width: 76px;
+}
+
+/* Status Bar */
+.status-bar {
+    background-color: rgb(192, 192, 192);
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 4px;
+    border-top-width: 1px;
+    border-top-color: rgb(255, 255, 255);
+    min-height: 20px;
+    max-height: 20px;
+}
+
+.status-text {
+    font-size: 11px;
+    color: black;
+}
+
+.status-time {
+    font-size: 11px;
+    color: black;
+}
+
+/* Notepad Window Styles */
+.notepad-window {
+    background-color: rgb(192, 192, 192);
+    border-width: 2px;
+    border-color: rgb(223, 223, 223) rgb(128, 128, 128) rgb(128, 128, 128) rgb(223, 223, 223);
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.notepad-content {
+    background-color: white;
+    flex-grow: 1;
+    flex-shrink: 1;
+    padding: 4px;
+}
+
+.notepad-textfield {
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    border-width: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.notepad-textfield > .unity-base-text-field__input {
+    background-color: white;
+    color: black;
+    font-size: 12px;
+    /*font-family: "Consolas", "Courier New", monospace;*/
+    padding: 4px;
+    border-width: 0;
+    white-space: pre-wrap;
+    -unity-text-align: upper-left;
+}
+
+.notepad-textfield .unity-base-field__label {
+    display: none;
+}
+
+/* Hidden class for toggling visibility */
+.hidden {
+    display: none;
+}

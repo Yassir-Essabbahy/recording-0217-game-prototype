@@ -1,0 +1,45 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements"
+         editor-extension-mode="False">
+
+    <Style src="Desktop.uss" />
+
+    <ui:VisualElement name="Desktop" class="desktop">
+
+        <!-- Center Logo -->
+        <ui:VisualElement name="center-logo" class="center-logo" />
+
+        <!-- Desktop Icons -->
+        <ui:VisualElement name="icons-container" class="icons-container">
+            <ui:Button name="icon-mypc" class="desktop-icon">
+                <ui:VisualElement class="icon-graphic icon-computer" />
+                <ui:Label text="My Computer" class="icon-label" />
+            </ui:Button>
+
+            <ui:Button name="icon-recycle" class="desktop-icon">
+                <ui:VisualElement class="icon-graphic icon-recyclebin" />
+                <ui:Label text="Recycle Bin" class="icon-label" />
+            </ui:Button>
+
+            <ui:Button name="folder-notes" class="desktop-icon">
+                <ui:VisualElement class="icon-graphic icon-folder" />
+                <ui:Label text="Notes" class="icon-label" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <!-- Taskbar (STAYS AT BOTTOM) -->
+        <ui:VisualElement name="taskbar" class="taskbar">
+            <ui:Button name="start-button" class="start-button">
+                <ui:Label text="Start" class="start-button-text" />
+            </ui:Button>
+
+            <ui:VisualElement class="taskbar-separator" />
+
+            <ui:VisualElement name="clock-container" class="clock-container">
+                <ui:Label name="clock-label" text="02:17 AM" class="clock-label" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+
+
+    </ui:VisualElement>
+</ui:UXML>

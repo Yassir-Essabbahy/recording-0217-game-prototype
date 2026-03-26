@@ -1,0 +1,53 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="Login.uss" />
+    
+    <!-- Login Screen Container -->
+    <ui:VisualElement name="login-screen" class="login-screen">
+        
+        <!-- downdows Logo Area -->
+        <ui:VisualElement name="logo-container" class="logo-container">
+            <ui:VisualElement class="downdows-logo" />
+            <ui:Label text="DownDows" class="downdows-text" />
+        </ui:VisualElement>
+        
+        <!-- Login Box -->
+        <ui:VisualElement name="login-box" class="login-box">
+            
+            <!-- Welcome Message -->
+            <ui:Label text="Welcome" class="welcome-text" />
+            
+            <!-- Username Label -->
+            <ui:Label text="Type your password" class="instruction-text" />
+            
+            <!-- Password Container -->
+            <ui:VisualElement class="input-container">
+                <ui:TextField name="password-field" password="true" class="password-input" />
+            </ui:VisualElement>
+            
+            <!-- Button Container -->
+            <ui:VisualElement class="button-container">
+                
+                <!-- OK Button -->
+                <ui:Button name="ok-button" class="login-button">
+                    <ui:Label text="OK" class="button-text" />
+                </ui:Button>
+                
+                <!-- Cancel Button -->
+                <ui:Button name="cancel-button" class="login-button cancel-button">
+                    <ui:Label text="Cancel" class="button-text" />
+                </ui:Button>
+                
+                <!-- Shutdown Button -->
+                <ui:Button name="shutdown-button" class="login-button shutdown-button">
+                    <ui:Label text="Shut Down" class="button-text" />
+                </ui:Button>
+                
+            </ui:VisualElement>
+            
+        </ui:VisualElement>
+        
+        <!-- Footer Text -->
+        <ui:Label text="Last Used : 25/06/2007 - 05:57" class="footer-text" />
+        
+    </ui:VisualElement>
+</ui:UXML>

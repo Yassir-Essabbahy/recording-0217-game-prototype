@@ -1,0 +1,55 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="DeletedFolder.uss" />
+    <ui:VisualElement name="DeletedFolderRoot" class="window">
+        <!-- Title Bar -->
+        <ui:VisualElement class="title-bar">
+            <ui:VisualElement class="title-content">
+                <ui:Label text="🗑️" class="window-icon" />
+                <ui:Label text="Deleted" class="title-text" />
+            </ui:VisualElement>
+            <ui:VisualElement class="title-buttons">
+                <ui:Button text="_" class="title-button minimize-btn" />
+                <ui:Button text="□" class="title-button maximize-btn" />
+                <ui:Button text="✕" name="close-deleted" class="title-button close-btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <!-- Menu Bar -->
+        <ui:VisualElement class="menu-bar">
+            <ui:Label text="File" class="menu-item" />
+            <ui:Label text="Edit" class="menu-item" />
+            <ui:Label text="View" class="menu-item" />
+            <ui:Label text="Help" class="menu-item" />
+        </ui:VisualElement>
+        <!-- Toolbar -->
+        <ui:VisualElement class="toolbar">
+            <ui:Button text="Back" class="tool-button" />
+            <ui:Button text="Forward" class="tool-button" />
+            <ui:Button text="Up" class="tool-button" />
+            <ui:VisualElement class="toolbar-separator" />
+            <ui:Button text="Cut" class="tool-button" />
+            <ui:Button text="Copy" class="tool-button" />
+            <ui:Button text="Paste" class="tool-button" />
+        </ui:VisualElement>
+        <!-- Address Bar -->
+        <ui:VisualElement class="address-bar">
+            <ui:Label text="Address:" class="address-label" />
+            <ui:TextField class="address-input" value="C:\Edwin\Deleted" />
+            <ui:Button text="Go" class="go-button" />
+        </ui:VisualElement>
+        <!-- Content Area -->
+        <ui:ScrollView class="content-area">
+            <ui:VisualElement class="folder-container">
+                <!-- Image File -->
+                <ui:VisualElement name="image-file" class="folder-item">
+                    <ui:VisualElement class="image-icon" />
+                    <ui:Label text="memory.jpg" class="folder-label" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:ScrollView>
+        <!-- Status Bar -->
+        <ui:VisualElement class="status-bar">
+            <ui:Label text="1 object(s)" class="status-text" />
+            <ui:Label text="02:17 AM" class="status-time" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

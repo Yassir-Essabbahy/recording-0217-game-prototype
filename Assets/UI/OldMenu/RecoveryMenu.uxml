@@ -1,0 +1,48 @@
+   <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+<Style src="RecoveryMenu.uss" />    
+<ui:VisualElement name="desktop" class="desktop">
+        
+        <!-- Desktop Icon - Beelzebub -->
+        <ui:Button name="beelzebub-icon" class="desktop-icon">
+            <ui:Label text="👁️" class="icon-image"/>
+            <ui:Label text="BEELZEBUB" class="icon-label"/>
+        </ui:Button>
+        
+        <!-- Glitch Text Overlay -->
+        <ui:Label name="glitch-text" text="" class="glitch-overlay"/>
+        
+        <!-- Taskbar -->
+        <ui:VisualElement name="taskbar" class="taskbar">
+            <ui:Button name="start-button" class="start-button">
+                <ui:Label text="⚠️ Start"/>
+            </ui:Button>
+            
+            <ui:VisualElement class="taskbar-spacer"/>
+            
+            <ui:Label name="time-label" text="12:00 PM" class="time-label"/>
+        </ui:VisualElement>
+        
+        <!-- Start Menu -->
+        <ui:VisualElement name="start-menu" class="start-menu">
+            <ui:VisualElement class="start-menu-banner">
+                <ui:Label text="RECOVERY" class="banner-text"/>
+            </ui:VisualElement>
+            
+            <ui:VisualElement class="start-menu-items">
+                <ui:Button name="diagnostics-item" class="menu-item">
+                    <ui:Label text="Diagnostics"/>
+                </ui:Button>
+                
+                <ui:VisualElement class="menu-separator"/>
+                
+                <ui:Button name="exit-item" class="menu-item">
+                    <ui:Label text="Exit Recovery Mode"/>
+                </ui:Button>
+                
+                <ui:Button name="shutdown-item" class="menu-item">
+                    <ui:Label text="Shut Down..."/>
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

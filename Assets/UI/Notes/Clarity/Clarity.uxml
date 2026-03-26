@@ -1,0 +1,61 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="NotePadFile.uss" />
+
+    <ui:VisualElement class="notepad-window">
+        <!-- Title Bar -->
+        <ui:VisualElement class="title-bar">
+            <ui:VisualElement class="title-content">
+                <ui:Label text="📝" class="window-icon" />
+                <ui:Label text="I_See.txt" class="title-text" name="notepad-title" />
+            </ui:VisualElement>
+            <ui:VisualElement class="title-buttons">
+                <ui:Button text="_" class="title-button minimize-btn" />
+                <ui:Button text="□" class="title-button maximize-btn" />
+                <ui:Button text="✕" class="title-button close-btn" name="close-notepad" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Menu Bar -->
+        <ui:VisualElement class="menu-bar">
+            <ui:Label text="File" class="menu-item" />
+            <ui:Label text="Edit" class="menu-item" />
+            <ui:Label text="Format" class="menu-item" />
+            <ui:Label text="View" class="menu-item" />
+            <ui:Label text="Help" class="menu-item" />
+        </ui:VisualElement>
+
+        <!-- Scrollable Notebook -->
+        <ui:VisualElement class="notepad-content">
+            <ui:ScrollView class="notepad-scrollview">
+                <ui:VisualElement class="notepad-log">
+                    <!-- Entries -->
+
+
+                    <ui:Label class="notepad-header" text="I flushed the pills." />
+
+                    <ui:Label class="notepad-header" text="Dr. Evans calls it psychosis." />
+
+                    <ui:Label class="notepad-header" text="I call it focus." />
+
+                    <ui:Label class="notepad-header" text="When I take the pills, the world is dull. I can't hear the whispers in the walls. I can't see what they are doing behind my back." />
+
+                    <ui:Label class="notepad-header" text="Without the pills, I see everything." />
+
+                    <ui:Label class="notepad-header" text="I see the lies crawling on her skin like maggots." />
+
+                    <ui:Label class="notepad-header" text="I am finally awake." />
+
+
+                </ui:VisualElement>
+            </ui:ScrollView>
+        </ui:VisualElement>
+
+        <!-- Status Bar -->
+        <ui:VisualElement class="status-bar">
+            <ui:Label text="Ln 1, Col 1" class="status-text" name="cursor-position" />
+            <ui:Label text="100%" class="status-text" name="zoom-level" />
+            <ui:Label text="Windows (CRLF)" class="status-text" />
+            <ui:Label text="UTF-8" class="status-text" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

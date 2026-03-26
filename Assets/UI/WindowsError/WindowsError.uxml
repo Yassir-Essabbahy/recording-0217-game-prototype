@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+<Style src="WindowsError.uss" />
+    <ui:VisualElement name="error-window" class="window">
+        <ui:VisualElement name="title-bar" class="title-bar">
+            <ui:Label text="Error" class="title-text" />
+            <ui:Button name="close-button" text="×" class="close-btn" />
+        </ui:VisualElement>
+        
+        <ui:VisualElement name="content-area" class="content">
+            <ui:VisualElement class="icon-text-container">
+                <ui:VisualElement name="error-icon" class="error-icon" />
+                
+                <ui:VisualElement class="text-container">
+                    <ui:Label text="A problem has been detected and ObserverOS has been shut down to prevent damage to your computer." class="error-message" />
+                    <ui:Label text="" name="timer-label" class="timer-label" />
+                    <ui:Label text="If this is the first time you've seen this error screen, restart your computer. If this screen appears again, follow these steps:" class="error-details" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            
+            <ui:VisualElement class="button-container">
+                <ui:Button text="OK" name="ok-button" class="ok-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
