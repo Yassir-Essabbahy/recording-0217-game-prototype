@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.InputSystem; // زدت هادي باش نقراو المانيطا
 
 public class WallConversationPressE : MonoBehaviour
 {
@@ -14,20 +15,20 @@ public class WallConversationPressE : MonoBehaviour
     }
 
     [Header("End Game Fade")]
-    public int endAtLineNumber = 12; // 1-based (after line 12, pressing E ends)
-    public bool endGameOnBlack = true; // (kept for compatibility, credits will load anyway)
+    public int endAtLineNumber = 12; 
+    public bool endGameOnBlack = true; 
 
     [Header("Credits Scene")]
     public string creditsSceneName = "Credits";
     public float delayBeforeCreditsLoad = 0.5f;
 
     [Header("End Sound (Fade In/Out)")]
-    public int startEndSoundAtLineNumber = 11;   // 1-based (start sound at line 11)
-    public AudioSource endSoundSource;           // assign an AudioSource in scene
-    public AudioClip endSoundClip;              // assign the clip
-    public float endSoundTargetVolume = 1f;      // max volume
-    public float endSoundFadeInDuration = 1.5f;  // seconds
-    public float endSoundFadeOutDuration = 1.5f; // seconds
+    public int startEndSoundAtLineNumber = 11;   
+    public AudioSource endSoundSource;           
+    public AudioClip endSoundClip;              
+    public float endSoundTargetVolume = 1f;      
+    public float endSoundFadeInDuration = 1.5f;  
+    public float endSoundFadeOutDuration = 1.5f; 
 
     [Header("UI")]
     public GameObject subtitlePanel;
@@ -35,11 +36,11 @@ public class WallConversationPressE : MonoBehaviour
     public GameObject continueHint;
 
     [Header("Fade (SetActive)")]
-    public GameObject fadeObject;      // drag the BLACK IMAGE gameobject here
+    public GameObject fadeObject;      
     public float fadeDuration = 1f;
 
     [Header("Room Switch")]
-    public int switchAtLineNumber = 6; // 1-based
+    public int switchAtLineNumber = 6; 
     public GameObject roomToDisable;
     public GameObject roomToEnable;
 
@@ -89,7 +90,6 @@ public class WallConversationPressE : MonoBehaviour
             typingSource.volume = typingVolume;
         }
 
-        // setup end sound
         if (endSoundSource)
         {
             endSoundSource.playOnAwake = false;
@@ -106,7 +106,16 @@ public class WallConversationPressE : MonoBehaviour
 
         if (!inDialogue || isTransitioning) return;
 
-        if (Input.GetKeyDown(continueKey))
+        // القالب باش يخدم الكيبورد والمانيطا بجوج بلا مشاكل:
+        bool pressed = Input.GetKeyDown(continueKey);
+        
+        // إلى كانت المانيطا راكبة وبرك على الزر التحتاني (X في البلايستيشن / A في الإكس بوكس)
+        if (Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame)
+        {
+            pressed = true;
+        }
+
+        if (pressed)
         {
             if (isTyping) FinishTypingInstantly();
             else if (waitingForContinue) NextLine();
@@ -157,7 +166,6 @@ public class WallConversationPressE : MonoBehaviour
             return;
         }
 
-        // Start end-sound fade in when we reach line 11 (or whatever you set)
         int startIndex = startEndSoundAtLineNumber - 1;
         if (!endSoundStarted && index >= startIndex)
         {
@@ -214,7 +222,6 @@ public class WallConversationPressE : MonoBehaviour
 
         int nextIndex = lineIndex + 1;
 
-        // End-game: after line 12 finishes, pressing E triggers end
         if (nextIndex == endAtLineNumber)
         {
             StartCoroutine(EndGameFade());
@@ -267,7 +274,6 @@ public class WallConversationPressE : MonoBehaviour
         LockPlayer(false);
     }
 
-    // ---------- Typing Sound ----------
     void StartTypingSound()
     {
         if (!typingSource) return;
@@ -291,7 +297,6 @@ public class WallConversationPressE : MonoBehaviour
             typingSource.Stop();
     }
 
-    // ---------- End Sound Fade ----------
     void StartEndSoundFadeIn()
     {
         if (!endSoundSource || !endSoundClip) return;
@@ -343,7 +348,6 @@ public class WallConversationPressE : MonoBehaviour
         src.volume = to;
     }
 
-    // ---------- Lock ----------
     void LockPlayer(bool locked)
     {
         if (disableWhileTalking == null) return;
@@ -351,31 +355,23 @@ public class WallConversationPressE : MonoBehaviour
             if (script) script.enabled = !locked;
     }
 
-    // ---------- End Game + Credits ----------
     IEnumerator EndGameFade()
     {
         isTransitioning = true;
-
         StopTypingSound();
 
-        // Hide UI
         if (subtitlePanel) subtitlePanel.SetActive(false);
         if (continueHint) continueHint.SetActive(false);
 
-        // Fade OUT end sound
         yield return StartCoroutine(FadeOutEndSound());
 
-        // Fade to black
         if (fadeObject) fadeObject.SetActive(true);
         yield return new WaitForSeconds(fadeDuration);
 
-        // Lock player
         LockPlayer(true);
         inDialogue = false;
 
-        // small delay on black, then load credits
         yield return new WaitForSeconds(delayBeforeCreditsLoad);
-
-        SceneManager.LoadScene(creditsSceneName);
+        SceneManager.LoadScene("quit");
     }
 }

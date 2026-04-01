@@ -29,11 +29,9 @@ public class DoorOpenWithWhisper : MonoBehaviour
         {
             opened = true;
 
-            // تشغيل الصوت
             whisperSource.clip = whisperClip;
             whisperSource.Play();
 
-            // فتح الباب
             StartCoroutine(OpenDoor());
         }
     }

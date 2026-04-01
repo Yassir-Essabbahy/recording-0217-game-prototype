@@ -11694,7 +11694,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &880612289
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11769,7 +11769,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &881621135
 Transform:
   m_ObjectHideFlags: 0
@@ -14301,6 +14301,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 586b2cec79c67f94b94f835088306d92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactAction:
+    m_Name: Interact
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: a7514d17-8c5d-476b-9485-5c5d3043b6d8
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 2cce2af0-38a4-431e-bad2-f91dd3dad849
+      m_Path: <Keyboard>/e
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Interact
+      m_Flags: 0
+    - m_Name: 
+      m_Id: e8ebdc68-309b-4872-a393-3a06482d9f6b
+      m_Path: <Gamepad>/buttonSouth
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Interact
+      m_Flags: 0
+    m_Flags: 0
+  closeAction:
+    m_Name: Close
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 3d0239e3-79c6-4899-b8ee-7bf658bcd9eb
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 4c08f233-85ab-4e9c-979a-136aba2820d0
+      m_Path: <Gamepad>/buttonEast
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Close
+      m_Flags: 0
+    m_Flags: 0
   hintUI: {fileID: 1279340972}
   imagePanel: {fileID: 963897011}
   CouloirClean: {fileID: 0}
@@ -15631,6 +15673,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 586b2cec79c67f94b94f835088306d92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactAction:
+    m_Name: Interact
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 1e99ff39-7b6d-46ca-b2ee-276ad468ad09
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: f0845929-b15d-487d-be33-30e4f28f1ed7
+      m_Path: <Keyboard>/e
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Interact
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 501526a9-a699-403f-b3ed-f155d7ed807d
+      m_Path: <Gamepad>/buttonSouth
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Interact
+      m_Flags: 0
+    m_Flags: 0
+  closeAction:
+    m_Name: Close
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 1ab48ca3-7ad1-4d1d-8eda-e36b2696b357
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 874af3b2-e93d-4539-9fb3-3a6d8c3a1072
+      m_Path: <Gamepad>/buttonEast
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Close
+      m_Flags: 0
+    m_Flags: 0
   hintUI: {fileID: 1279340972}
   imagePanel: {fileID: 365512874}
   CouloirClean: {fileID: 405282437}
@@ -16650,6 +16734,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 586b2cec79c67f94b94f835088306d92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactAction:
+    m_Name: Interact
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 892eb735-e850-4435-afb8-da2409b48a9e
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: ff930c48-a402-4cd6-9a14-4fcab6642cfc
+      m_Path: <Keyboard>/e
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Interact
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 7969679e-ac30-48fe-9bd1-de8f81bb2fe9
+      m_Path: <Gamepad>/buttonSouth
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Interact
+      m_Flags: 0
+    m_Flags: 0
+  closeAction:
+    m_Name: Close
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 76ebc9a1-2caa-499d-8e9f-51a5b3cd26ee
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 6eb522f5-49e3-4f77-af4d-4940522067e2
+      m_Path: <Gamepad>/buttonEast
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Close
+      m_Flags: 0
+    m_Flags: 0
   hintUI: {fileID: 1279340972}
   imagePanel: {fileID: 880612288}
   CouloirClean: {fileID: 151748645}
@@ -25170,8 +25296,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e2717330e457044291a2866c52aa7ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactAction:
+    m_Name: Interact
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: ef2e8a83-222f-4786-89b9-ef0eec80b7bc
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 4d135aae-4a80-4777-b39d-20120859d832
+      m_Path: <Keyboard>/e
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Interact
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 79abd6eb-e43c-46b5-9f89-1878e8ab7e5a
+      m_Path: <Gamepad>/buttonSouth
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Interact
+      m_Flags: 0
+    m_Flags: 0
   hintUI: {fileID: 1279340972}
-  sceneToLoad: Beelzebub
+  sceneToLoad: 3Beelzebub
   interactDistance: 3
 --- !u!33 &2990237820195517825
 MeshFilter:
@@ -29442,6 +29593,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mouseSensitivity: 100
+  controllerSensitivity: 200
   cameraTransform: {fileID: 9181644704705011985}
 --- !u!23 &6230664208569594867
 MeshRenderer:
@@ -29502,7 +29654,7 @@ Transform:
   m_GameObject: {fileID: 6715886335837796598}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.45, z: 0}
   m_LocalScale: {x: 2.3218296, y: 2.3218296, z: 2.3218296}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -31925,6 +32077,7 @@ GameObject:
   - component: {fileID: 2801134185698920391}
   - component: {fileID: 4118570040430890816}
   - component: {fileID: 1192106286}
+  - component: {fileID: 7942086417114610815}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -31932,6 +32085,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7942086417114610815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7942086417114610814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: 1b6c1acb4e75cb54b89f5b5c52497936, type: 3}
+  m_NotificationBehavior: 0
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Player
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!4 &7968715938634088117
 Transform:
   m_ObjectHideFlags: 0

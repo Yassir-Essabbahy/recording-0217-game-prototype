@@ -1,14 +1,15 @@
 using UnityEngine;
+using UnityEngine.InputSystem;   
 
 public class Door2 : MonoBehaviour
 {
-    [Header("Interact")]
-    public KeyCode interactKey = KeyCode.E;
-    public GameObject hintUI; // optional: "Press E" (can be null)
+    [Header("Interact (New Input System)")]
+    public InputAction interactAction; 
+    public GameObject hintUI;
 
     [Header("Switch Rooms")]
-    public GameObject cleanRoom; // drag CleanRoom here
-    public GameObject hallway;   // drag Hallway here (can start inactive)
+    public GameObject cleanRoom;
+    public GameObject hallway;
 
     [Header("Optional SFX")]
     public AudioSource audioSource;
@@ -16,6 +17,16 @@ public class Door2 : MonoBehaviour
 
     private bool playerInside = false;
     private bool used = false;
+
+    private void OnEnable()
+    {
+        interactAction.Enable();
+    }
+
+    private void OnDisable()
+    {
+        interactAction.Disable();
+    }
 
     void Start()
     {
@@ -26,7 +37,7 @@ public class Door2 : MonoBehaviour
     {
         if (used) return;
 
-        if (playerInside && Input.GetKeyDown(interactKey))
+        if (playerInside && interactAction.WasPressedThisFrame())
         {
             ActivateHallway();
         }
@@ -36,7 +47,6 @@ public class Door2 : MonoBehaviour
     {
         used = true;
 
-        // Make sure hallway is NOT a child of cleanRoom, otherwise it will turn off too.
         if (hallway && hallway.transform.IsChildOf(cleanRoom != null ? cleanRoom.transform : null))
         {
             Debug.LogWarning("Hallway is a child of CleanRoom. Move Hallway out in the Hierarchy (make it a root object).");

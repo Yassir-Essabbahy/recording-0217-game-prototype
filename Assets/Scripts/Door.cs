@@ -14,16 +14,15 @@ public class Door : MonoBehaviour
     public AudioClip closeSfx;
 
     [Header("Behavior")]
-    public bool stayOpen = false; // ✅ إذا true ما كيسدش حتى تنادي ForceClose()
+    public bool stayOpen = false; //  إذا true ما كيسدش  تنادي ForceClose()
 
     [Header("Close Trigger Gate")]
-    public bool allowCloseTrigger = false;          // ✅ غير من بعد الصورة كنخليه true
-    public bool playCloseSoundOnlyIfOpen = true;    // ✅ ما يلعبش close sound إلا كان مفتوح
+    public bool allowCloseTrigger = false;          //  غير من بعد الصورة كنخليه true
+    public bool playCloseSoundOnlyIfOpen = true;    //  ما يلعبش close sound إلا كان مفتوح
 
     [Header("Fix")]
     public bool reactivateIfInactive = true;
 
-    // حالات الباب
     private bool usedForward = false;
     private bool usedBackward = false;
 
@@ -37,24 +36,21 @@ public class Door : MonoBehaviour
         openRot = Quaternion.Euler(0, openAngle, 0) * closedRot;
     }
 
-    // --- فتح الطريق للأمام عند لمس اللاعب ---
     public void TriggerDoorForward()
     {
         if (usedForward) return;
         usedForward = true;
 
-        // Forward: غالباً كيسد من بعد مدة
         StartDoorRoutineSafe(autoClose: true);
     }
 
-    // --- فتح الطريق للعودة بعد فتح الصورة ---
     public void TriggerDoorBackward()
     {
         if (usedBackward) return;
         usedBackward = true;
 
-        stayOpen = true;             // ✅ يبقى محلول
-        allowCloseTrigger = true;    // ✅ دابا التريغر ديال السد يخدم
+        stayOpen = true;             //  يبقى محلول
+        allowCloseTrigger = true;    //  دابا التريغر ديال السد يخدم
 
         StartDoorRoutineSafe(autoClose: false);
     }
@@ -131,10 +127,8 @@ public class Door : MonoBehaviour
                 return;
         }
 
-        // ✅ إذا مازال close trigger ممنوع (قبل الصورة) ما ندير والو
         if (!allowCloseTrigger) return;
 
-        // ✅ ما نلعبوش صوت السد إلا كان الباب فعلاً محلول/محرك
         bool movedFromClosed = Quaternion.Angle(transform.rotation, closedRot) > 1f;
         bool playSound = !playCloseSoundOnlyIfOpen || movedFromClosed;
 
@@ -142,7 +136,6 @@ public class Door : MonoBehaviour
         routine = StartCoroutine(CloseFromCurrent(playSound));
     }
 
-    // --- Collider للمرحلة الأولى (فتح الطريق الأمامي) ---
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;

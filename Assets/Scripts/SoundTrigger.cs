@@ -9,7 +9,7 @@ public class SoundTrigger : MonoBehaviour
     public bool loop = false;
 
     [Header("Previous Room Ambient")]
-    public AudioSource previousAmbient;   // 🔥 صوت الغرفة السابقة
+    public AudioSource previousAmbient;   //  صوت الغرفة السابقة
     public float fadeOutDuration = 2f;
 
     [Header("Settings")]

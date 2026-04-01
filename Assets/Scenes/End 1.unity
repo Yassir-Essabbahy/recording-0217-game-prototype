@@ -2486,6 +2486,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 586b2cec79c67f94b94f835088306d92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactAction:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 5ead66ec-af48-48b5-bde8-7ee345f1db12
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  closeAction:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 7d7cdc3a-f8d2-4b6c-bd05-abf00de3abd9
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   hintUI: {fileID: 0}
   imagePanel: {fileID: 0}
   CouloirClean: {fileID: 0}
@@ -2494,6 +2512,8 @@ MonoBehaviour:
   Hallway: {fileID: 0}
   dirtyRoomDoor: {fileID: 0}
   hallwayDoor: {fileID: 0}
+  nextSceneName: quit
+  loadDelay: 1
   stage: 0
 --- !u!65 &437178119
 BoxCollider:
@@ -5190,6 +5210,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e2717330e457044291a2866c52aa7ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactAction:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 2fb82940-c593-4771-a3fa-4053daea2375
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   hintUI: {fileID: 0}
   sceneToLoad: Beelzebub
   interactDistance: 3
@@ -5885,6 +5914,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 586b2cec79c67f94b94f835088306d92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactAction:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 9f92ab27-5a98-4bd7-8870-8452e19b9622
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  closeAction:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 6a143296-da88-432c-9b91-0c4b055459fe
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   hintUI: {fileID: 0}
   imagePanel: {fileID: 0}
   CouloirClean: {fileID: 0}
@@ -5893,6 +5940,8 @@ MonoBehaviour:
   Hallway: {fileID: 0}
   dirtyRoomDoor: {fileID: 923360891}
   hallwayDoor: {fileID: 0}
+  nextSceneName: quit
+  loadDelay: 1
   stage: 0
 --- !u!65 &964265781
 BoxCollider:
@@ -10265,7 +10314,7 @@ GameObject:
   - component: {fileID: 1593401581}
   - component: {fileID: 1593401580}
   - component: {fileID: 1593401579}
-  - component: {fileID: 1593401578}
+  - component: {fileID: 1593401587}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -10273,33 +10322,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!54 &1593401578
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1593401577}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!143 &1593401579
 CharacterController:
   m_ObjectHideFlags: 0
@@ -10449,6 +10471,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mouseSensitivity: 100
+  controllerSensitivity: 200
   cameraTransform: {fileID: 376505491}
 --- !u!136 &1593401583
 CapsuleCollider:
@@ -10539,7 +10562,7 @@ Transform:
   m_GameObject: {fileID: 1593401577}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.65, y: 0.477, z: 236.183}
+  m_LocalPosition: {x: 3.7, y: 1.57, z: 234.985}
   m_LocalScale: {x: 0.9846275, y: 1.1014043, z: 0.9846275}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -10548,6 +10571,36 @@ Transform:
   - {fileID: 1367178261}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1593401587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1593401577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: 1b6c1acb4e75cb54b89f5b5c52497936, type: 3}
+  m_NotificationBehavior: 0
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Player
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!4 &1600881088 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7893456757938929932, guid: 9262ee9b81d534b46b8baf3d013f9915, type: 3}
@@ -11701,6 +11754,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 586b2cec79c67f94b94f835088306d92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactAction:
+    m_Name: Interact
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 2152bda5-67fc-496f-99c5-b599277a68b3
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: dd2a626b-9a69-408c-9778-1faf4029f4cc
+      m_Path: <Gamepad>/buttonSouth
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Interact
+      m_Flags: 0
+    m_Flags: 0
+  closeAction:
+    m_Name: Close
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 849a8ef8-6f50-4dab-9894-f11ed9e7894d
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: a4ae4274-c19b-4f24-80be-7651fa24133b
+      m_Path: <Gamepad>/buttonEast
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Close
+      m_Flags: 0
+    m_Flags: 0
   hintUI: {fileID: 0}
   imagePanel: {fileID: 0}
   CouloirClean: {fileID: 0}
@@ -11709,6 +11796,8 @@ MonoBehaviour:
   Hallway: {fileID: 0}
   dirtyRoomDoor: {fileID: 1841945430}
   hallwayDoor: {fileID: 0}
+  nextSceneName: quit
+  loadDelay: 1
   stage: 0
 --- !u!65 &1708118474
 BoxCollider:
@@ -13087,6 +13176,9 @@ MonoBehaviour:
   audioSource: {fileID: 1841945429}
   openSfx: {fileID: 8300000, guid: 3407148a8ff7c764a867d3396e74d462, type: 3}
   closeSfx: {fileID: 8300000, guid: 06f8e775a34fc694d8556246cb6c7ddb, type: 3}
+  stayOpen: 0
+  allowCloseTrigger: 0
+  playCloseSoundOnlyIfOpen: 1
   reactivateIfInactive: 1
 --- !u!65 &1841945431
 BoxCollider:
@@ -14764,7 +14856,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2080153704
 Transform:
   m_ObjectHideFlags: 0

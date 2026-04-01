@@ -1,14 +1,15 @@
-using System.IO.Compression;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    
     public float speed = 5f;
     public float gravity = -9.81f;
 
     CharacterController controller;
     Vector3 velocity;
+
+    private Vector2 moveInput; 
 
     void Start()
     {
@@ -16,10 +17,15 @@ public class PlayerMovement : MonoBehaviour
         controller = GetComponent<CharacterController>();
     }
 
+    public void OnMove(InputValue value)
+    {
+        moveInput = value.Get<Vector2>();
+    }
+
     void Update()
     {
-        float x = Input.GetAxis("Horizontal");
-        float z = Input.GetAxis("Vertical");
+        float x = moveInput.x;
+        float z = moveInput.y;
 
         Vector3 move = transform.right * x + transform.forward * z;
         controller.Move(move * speed * Time.deltaTime);

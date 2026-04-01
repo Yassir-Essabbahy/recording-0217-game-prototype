@@ -9,8 +9,12 @@ public class CRTFlicker : MonoBehaviour
 
     void Start()
     {
-        volume = FindObjectOfType<Volume>();
-        volume.profile.TryGet(out grain);
+        volume = FindFirstObjectByType<Volume>(); 
+        
+        if (volume != null)
+        {
+            volume.profile.TryGet(out grain);
+        }
     }
 
     void Update()

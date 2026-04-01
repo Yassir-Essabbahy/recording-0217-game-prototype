@@ -2486,6 +2486,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 586b2cec79c67f94b94f835088306d92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactAction:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 22558ccf-bf81-4a1a-b515-17a7554e32c9
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  closeAction:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 0c698da1-4295-4187-acfc-eadbc58ddafa
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   hintUI: {fileID: 0}
   imagePanel: {fileID: 0}
   CouloirClean: {fileID: 0}
@@ -5190,6 +5208,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e2717330e457044291a2866c52aa7ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactAction:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 2db51169-70e4-43cc-83d7-fa4a540d46c9
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   hintUI: {fileID: 0}
   sceneToLoad: Beelzebub
   interactDistance: 3
@@ -5885,6 +5912,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 586b2cec79c67f94b94f835088306d92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactAction:
+    m_Name: Interact
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: a693ad6b-0409-4b6a-83aa-6a4b893366d5
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  closeAction:
+    m_Name: Close
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 75bfd131-1019-4023-9099-7396bd1ae529
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   hintUI: {fileID: 0}
   imagePanel: {fileID: 0}
   CouloirClean: {fileID: 0}
@@ -10266,6 +10311,7 @@ GameObject:
   - component: {fileID: 1593401580}
   - component: {fileID: 1593401579}
   - component: {fileID: 1593401578}
+  - component: {fileID: 1593401587}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -10449,6 +10495,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mouseSensitivity: 100
+  controllerSensitivity: 200
   cameraTransform: {fileID: 376505491}
 --- !u!136 &1593401583
 CapsuleCollider:
@@ -10548,6 +10595,36 @@ Transform:
   - {fileID: 1367178261}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1593401587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1593401577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: 1b6c1acb4e75cb54b89f5b5c52497936, type: 3}
+  m_NotificationBehavior: 0
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: 
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!4 &1600881088 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7893456757938929932, guid: 9262ee9b81d534b46b8baf3d013f9915, type: 3}
@@ -11701,6 +11778,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 586b2cec79c67f94b94f835088306d92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactAction:
+    m_Name: Interact
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: a1ebcf47-5118-40b4-b951-9fdb4bb809ea
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  closeAction:
+    m_Name: Close
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 4a43fac4-d429-4b10-84fe-18771c2a01f4
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   hintUI: {fileID: 0}
   imagePanel: {fileID: 0}
   CouloirClean: {fileID: 0}
@@ -13087,6 +13182,9 @@ MonoBehaviour:
   audioSource: {fileID: 1841945429}
   openSfx: {fileID: 8300000, guid: 3407148a8ff7c764a867d3396e74d462, type: 3}
   closeSfx: {fileID: 8300000, guid: 06f8e775a34fc694d8556246cb6c7ddb, type: 3}
+  stayOpen: 0
+  allowCloseTrigger: 0
+  playCloseSoundOnlyIfOpen: 1
   reactivateIfInactive: 1
 --- !u!65 &1841945431
 BoxCollider:

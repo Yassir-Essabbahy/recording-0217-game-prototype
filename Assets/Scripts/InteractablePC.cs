@@ -1,8 +1,13 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem; // هاد السطر ضروري
 
 public class InteractablePC : MonoBehaviour
 {
+    [Header("Interact (New Input System)")]
+    // عوض KeyCode، درنا InputAction باش تقبل الكيبورد أو المانيطا
+    public InputAction interactAction; 
+
     [Header("UI Hint")]
     public GameObject hintUI;          // Assign the HintPanel (child of Canvas)
 
@@ -13,6 +18,18 @@ public class InteractablePC : MonoBehaviour
     public float interactDistance = 3f; // optional, if using distance check instead of trigger
 
     private bool playerNearby = false;
+
+    // ضروري نفعلو الأكشن ملي يبدا السكربت
+    private void OnEnable()
+    {
+        interactAction.Enable();
+    }
+
+    // وضروري نحبسوه ملي يطفى الكائن
+    private void OnDisable()
+    {
+        interactAction.Disable();
+    }
 
     void Start()
     {
@@ -45,7 +62,8 @@ public class InteractablePC : MonoBehaviour
 
     void Update()
     {
-        if (playerNearby && Input.GetKeyDown(KeyCode.E))
+        // هنا فين كاين التغيير: WasPressedThisFrame عوض Input.GetKeyDown
+        if (playerNearby && interactAction.WasPressedThisFrame())
         {
             // Hide hint immediately
             if (hintUI) hintUI.SetActive(false);

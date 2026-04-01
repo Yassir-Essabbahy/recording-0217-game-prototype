@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 public class DesktopUIController : MonoBehaviour
 {
     [Header("UI")]
@@ -35,6 +36,7 @@ public class DesktopUIController : MonoBehaviour
         {
             // Vector2.zero means the cursor hotspot is top-left, change if needed
             UnityEngine.Cursor.SetCursor(cursorTexture, Vector2.zero, CursorMode.Auto);
+            // kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
 
         }
 
@@ -245,4 +247,27 @@ public class DesktopUIController : MonoBehaviour
         window.BringToFront();
         return window;
     }
+
+    private void Update()
+{
+    if (Gamepad.current == null || Mouse.current == null) return;
+
+    // 🎮 Move cursor with stick
+    Vector2 stick = Gamepad.current.leftStick.ReadValue();
+    Vector2 pos = Mouse.current.position.ReadValue();
+
+    pos += stick * 1000f * Time.unscaledDeltaTime;
+
+    pos.x = Mathf.Clamp(pos.x, 0, Screen.width);
+    pos.y = Mathf.Clamp(pos.y, 0, Screen.height);
+
+    Mouse.current.WarpCursorPosition(pos);
+
+    // 🖱 Click with A button
+    if (Gamepad.current.buttonSouth.wasPressedThisFrame)
+    {
+        InputSystem.QueueStateEvent(Mouse.current,
+        new MouseState { position = pos, buttons = 1 });
+    }
+}
 }
