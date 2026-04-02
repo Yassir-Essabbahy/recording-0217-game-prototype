@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem; // ضروري نزيدو هاد المكتبة باش نخدمو بالنظام الجديد
 
 public class PauseMenu : MonoBehaviour
 {
@@ -19,7 +20,22 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        bool pausePressed = false;
+
+        // ⌨️ قراءة زر Escape من الكيبورد
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            pausePressed = true;
+        }
+
+        // 🎮 قراءة زر Start (Menu) من المانيطا ديال Xbox
+        if (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame)
+        {
+            pausePressed = true;
+        }
+
+        // إلى تبرك واحد فيهم، نديرو بوز أو نرجعو للعبة
+        if (pausePressed)
         {
             if (paused) CloseMenu();
             else OpenMenu();

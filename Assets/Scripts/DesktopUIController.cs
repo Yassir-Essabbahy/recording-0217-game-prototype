@@ -36,7 +36,10 @@ public class DesktopUIController : MonoBehaviour
         {
             // Vector2.zero means the cursor hotspot is top-left, change if needed
             UnityEngine.Cursor.SetCursor(cursorTexture, Vector2.zero, CursorMode.Auto);
-            // kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+         // --- هاد الجوج سطورة هما اللي غيفيقو الماوس ديريكت ---
+
+        UnityEngine.Cursor.lockState = CursorLockMode.None;
+        UnityEngine.Cursor.visible = true;
 
         }
 
@@ -248,26 +251,36 @@ public class DesktopUIController : MonoBehaviour
         return window;
     }
 
-    private void Update()
-{
-    if (Gamepad.current == null || Mouse.current == null) return;
-
-    // 🎮 Move cursor with stick
-    Vector2 stick = Gamepad.current.leftStick.ReadValue();
-    Vector2 pos = Mouse.current.position.ReadValue();
-
-    pos += stick * 1000f * Time.unscaledDeltaTime;
-
-    pos.x = Mathf.Clamp(pos.x, 0, Screen.width);
-    pos.y = Mathf.Clamp(pos.y, 0, Screen.height);
-
-    Mouse.current.WarpCursorPosition(pos);
-
-    // 🖱 Click with A button
-    if (Gamepad.current.buttonSouth.wasPressedThisFrame)
+private void Update()
     {
-        InputSystem.QueueStateEvent(Mouse.current,
-        new MouseState { position = pos, buttons = 1 });
+        if (Gamepad.current == null || Mouse.current == null) return;
+
+        // 🎮 Move cursor with stick (غير ملي كتحرك العصا)
+        Vector2 stick = Gamepad.current.leftStick.ReadValue();
+        if (stick.sqrMagnitude > 0.01f) 
+        {
+            Vector2 pos = Mouse.current.position.ReadValue();
+            pos += stick * 1000f * Time.unscaledDeltaTime;
+
+            pos.x = Mathf.Clamp(pos.x, 0, Screen.width);
+            pos.y = Mathf.Clamp(pos.y, 0, Screen.height);
+
+            Mouse.current.WarpCursorPosition(pos);
+        }
+
+        // 🖱 Click with A button (يبرك ويطلق)
+        if (Gamepad.current.buttonSouth.wasPressedThisFrame || Gamepad.current.buttonSouth.wasReleasedThisFrame)
+        {
+            bool isPressed = Gamepad.current.buttonSouth.isPressed;
+            Mouse.current.CopyState<MouseState>(out var mouseState);
+            
+            //  الحل النقي باش مايطلعش الإيرور 
+            if (isPressed)
+                mouseState.buttons |= 1; // شعل الكليك اليسار
+            else
+                mouseState.buttons = (ushort)(mouseState.buttons & ~1); // طفي الكليك اليسار
+
+            InputState.Change(Mouse.current, mouseState);
+        }
     }
-}
 }
